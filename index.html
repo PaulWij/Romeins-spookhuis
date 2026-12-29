@@ -153,69 +153,66 @@
             raadselAntwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "Pas op voor de hond."]
         },
         cubiculum_primum: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/cubiculum1.jpg",
             beschrijving: "Je ziet een hele rij bedden staan: je vermoedt dat dit de slaapkamer van de slaven is, de familie zelf slaapt wellicht in de kamers rond het peristylium, zodat ze minder last hebben van het straatlawaai.",
-            uitgangen: { west: "atrium", noord: "cubiculum_secundum" },
+            uitgangen: { west: "atrium" },
             voorwerp: null,
-            raadselOpgelost: false,
-            geblokkeerdeRichting: "noord",
-            raadselVraag: "Ik heb geen lichaam en ik spreek zonder mond en hoor zonder oren. Wat ben ik?",
-            raadselAntwoord: ["echo", "een echo"]
+            raadselOpgelost: true
         },
         cubiculum_secundum: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/cubiculum2.jpg",
             beschrijving: "Dit is een kleinere slaapkamer, die iets meer persoonlijke eigendommen van het personeel bevat. Ongetwijfeld slapen hier de paar slaven die het volledige vertrouwen van hun dominus genieten.",
-            uitgangen: { west: "tablinum", zuid: "cubiculum_primum" },
+            uitgangen: { west: "tablinum" },
             voorwerp: "oorring met een fonkelende smaragd",
             raadselOpgelost: true
         },
         tablinum: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/tablinum.jpg",
             beschrijving: "De werkkamer van de pater familias. Hier schrijft hij brieven, ontvangt hij zijn clientes, de plebejers die zijn bescherming genieten en op wie hij op zijn beurt rekent tijdens de verkiezingen. Het tablinum wordt gedomineerd door een groot bureau van walnotenhout en langs de muren staan rekken vol met scrinia, de cilindervormige kokers om de kostbare, maar ook erg kwetsbare papyrusrollen in te bewaren.",
             uitgangen: { zuid: "atrium", west: "triclinium", noord: "peristylium", oost: "cubiculum_secundum" },
             voorwerp: "papyrusrol",
             raadselOpgelost: false,
             geblokkeerdeRichting: "oost",
-            raadselVraag: "Hoe meer je van mij wegneemt, hoe groter ik word. Wat ben ik?",
-            raadselAntwoord: ["gat", "een gat", "kuil", "een kuil"]
+            raadselVraag: "Ik heb geen lichaam en ik spreek zonder mond en hoor zonder oren. Wat ben ik?",
+            raadselAntwoord: ["echo", "een echo"] 
         },
         culina: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/culina.jpg",
             beschrijving: "Je komt in een goed uitgeruste keuken, waar jij enkel maar van kan dromen. Hier worden de uitgebreide banketten bereid voor de familie en hun gasten.",
             uitgangen: { oost: "atrium" },
             voorwerp: "olielampje",
             raadselOpgelost: true
         },
         triclinium: {
-            afbeelding: null,
-            beschrijving: "Hier zie je een rijke Romeinse familie op haar best: de eetkamer waar gasten ontvangen worden. De fresco's op de muren hier zijn van nog betere kwaliteit dan die elders in de domus: voor één van deze fresco's zou jij waarschijnlijk een aantal jaarlonen moeten betalen. Je ziet o.m. een prachtige Venus, omringd door Ceres en Bacchus, die hun gaven voor de mensheid uitstrooien. Met de typisch Romeinse humor zie je op de vloer van het triclinium een mozaïek met daarop een skelet dat twee wijnamforen vasthoudt, en daarrond de tekst HODIE MIHI, CRAS TIBI - Vandaag is het aan mij, morgen is het aan jou!",
+            afbeelding: "afbeeldingen/triclinium.jpg",
+            beschrijving: "Hier zie je een rijke Romeinse familie op haar best: de eetkamer waar gasten ontvangen worden. De fresco's op de muren hier zijn van nog betere kwaliteit dan die elders in de domus: voor één van deze fresco's zou jij waarschijnlijk een aantal jaarlonen moeten betalen. Je ziet o.m. een prachtige Venus, omringd door Ceres en Bacchus, die hun gaven voor de mensheid uitstrooien. \nMet de typisch Romeinse humor zie je op de vloer van het triclinium een mozaïek met daarop een skelet dat twee wijnamforen vasthoudt, en daarrond de tekst HODIE MIHI, CRAS TIBI - Vandaag is het aan mij, morgen is het aan jou!",
             uitgangen: { oost: "tablinum" },
             voorwerp: null,
             raadselOpgelost: true
         },
         peristylium: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/peristylium.jpg",
             beschrijving: "Een indrukwekkend peristylium. Te midden van de citroenbomen zie je een prachtige fontein, versierd met het beeld van een Cupidootje in een speels gevecht met een dolfijn, terwijl je op de rand van het waterbassin drie sierlijke Tritons ziet die op een schelp blazen. Tegen de achterwand van het peristylium zie je een fresco van wel vijf meter breed waarop in heldere kleuren een veldslag staat afgebeeld tussen de Romeinen en Pyrrhus van Epirus: de olifanten van Pyrrhus' leger zien er zo levensecht uit dat er rillingen over je rug lopen.",
             uitgangen: { zuid: "tablinum", oost: "hortus", west: "cubiculum_dominorum" },
             voorwerp: null,
             raadselOpgelost: true
         },
         hortus: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/hortus.jpg",
             beschrijving: "Het peristylium loopt hier over in een grote hortus, een tuin met daarin vijgen-, olijven-, appel- en appelsienbomen met hier en daar ook een hoog oprijzende cipres en houten palen waar weelderige wijnranken zich rondslingeren. De druiven zitten barstensvol met hun kostbare sap.",
             uitgangen: { west: "peristylium", noord: "triclinium_magnum" },
             voorwerp: null,
             raadselOpgelost: true
         },
         triclinium_magnum: {
-            afbeelding: null,
-            beschrijving: "Aan de noordzijde van de tuin bevindt zich een tweede triclinium, een stuk groter dan het eerste triclinium, ongetwijfeld bedoeld voor grote feesten.",
+            afbeelding: "afbeeldingen/tricliniumMagnum.jpg",
+            beschrijving: "Aan de noordzijde van de tuin bevindt zich een tweede triclinium, een stuk groter dan het eerste triclinium, ongetwijfeld bedoeld voor grote feesten. Op de achterwand zie je een prachtig fresco van Narcissus, die verliefd in het water staart, terwijl vanuit de struiken Echo met een hunkerende blik naar hem kijkt.",
             uitgangen: { zuid: "hortus" },
             voorwerp: null,
             raadselOpgelost: true
         },
         cubiculum_dominorum: {
-            afbeelding: null,
+            afbeelding: "afbeeldingen/cubiculum3.jpg",
             beschrijving: "Je gaat erg voorzichtig binnen in de slaapkamer van de pater en de mater familias. Dit is immers de kamer waar het spook meestal opduikt. En ook al gebeurt dat meestal pas in de nachtelijke uren, toch ben je niet helemaal gerust. Maar (voorlopig?) laat de geest zich niet zien of horen...",
             uitgangen: { oost: "peristylium" },
             voorwerp: "bronzen sleutel",
