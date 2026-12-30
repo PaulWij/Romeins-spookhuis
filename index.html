@@ -117,7 +117,7 @@
     let huidigeKamer = "vestibulum";
     let inventaris = [];
     let gewonnen = false;
-    let wachtOpRaadsel = false;
+    let wachtOpRaadsel = null;
     let luik = false;
 
     const kamers = {
@@ -172,9 +172,18 @@
             uitgangen: { zuid: "atrium", west: "triclinium", noord: "peristylium", oost: "cubiculum_secundum" },
             voorwerp: "papyrusrol",
             raadselOpgelost: false,
-            geblokkeerdeRichting: "oost",
-            raadselVraag: "Ik heb geen lichaam en ik spreek zonder mond en hoor zonder oren. Wat ben ik?",
-            raadselAntwoord: ["echo", "een echo"] 
+            geblokkeerdeUitgangen: {
+                oost: {
+                    opgelost: false,
+                    vraag: "Ik heb geen lichaam en ik spreek zonder mond en hoor zonder oren. Wat ben ik?",
+                    antwoord: ["echo", "een echo"]
+                },
+                noord: {
+                    opgelost: false,
+                    vraag: "Deze kamer is een ware kwelling: zoveel eten, zoveel drank! En ik? Zoveel honger, zoveel dorst! Wie ben ik?",
+                    antwoord: ["Tantalus", "tantalus"]
+                }
+            }
         },
         culina: {
             afbeelding: "afbeeldingen/culina.jpg",
@@ -288,19 +297,22 @@
 
         // Als we wachten op het antwoord van een raadsel
         if (wachtOpRaadsel) {
-            wachtOpRaadsel = false;
-            if (kamer.raadselAntwoord.includes(actie)) {
+            const richting = wachtOpRaadsel;
+            const raadsel = kamer.geblokkeerdeUitgangen[richting];
+            wachtOpRaadsel = null;
+            
+            if (raadsel.antwoord.includes(actie)) {
                 printTekst("*KLIK!* Het mechanisme in de deur draait open. Je kunt nu verder!", "succes");
-                kamer.raadselOpgelost = true;
-                huidigeKamer = kamer.uitgangen[kamer.geblokkeerdeRichting];
+                raadsel.opgelost = true;
+                huidigeKamer = kamer.uitgangen[richting];
                 toonKamer();
             } else {
                 printTekst("Er gebeurt niets. Een koude rilling loopt over je rug. Dat was niet juist.", "fout");
-                printTekst("Typ opnieuw 'ga " + kamer.geblokkeerdeRichting + "' om het nog eens te proberen.", "systeem");
+                printTekst(`Typ opnieuw 'ga ${richting}' om het nog eens te proberen.`, "systeem");
             }
             return;
         }
-
+        
         if (gewonnen) {
             printTekst("Je hebt al gewonnen! Typ 'opnieuw' om nog een keer te spelen.", "systeem");
             return;
@@ -373,16 +385,17 @@
                 }
             } else {
                 printTekst(`Je ziet hier geen '${gekozenVoorwerp}' liggen.`, "fout");
-            }
-
+        }
+        
         } else if (actie.startsWith("ga ")) {
             const richting = actie.split(" ").pop();
             if (kamer.uitgangen[richting]) {
-                if (!kamer.raadselOpgelost && kamer.geblokkeerdeRichting === richting) {
+                const blokkade = kamer.geblokkeerdeUitgangen?.[richting];
+                if (blokkade && !blokkade.opgelost) {
                     printTekst("De deur zit op slot! Een stem uit de muur vraagt:", "raadsel");
-                    printTekst(`'${kamer.raadselVraag}'`, "raadsel");
+                    printTekst(`'${blokkade.vraag}'`, "raadsel");
                     printTekst("Typ je antwoord hieronder en druk op Enter:", "systeem");
-                    wachtOpRaadsel = true;
+                    wachtOpRaadsel = richting;
                 } else {
                     huidigeKamer = kamer.uitgangen[richting];
                     toonKamer();
@@ -390,6 +403,8 @@
             } else {
                 printTekst("Die kant kun je niet op.", "fout");
             }
+        }
+            
         } else {
             printTekst("Ik begrijp dat commando niet. Typ 'hulp' voor de mogelijkheden.", "fout");
         }
