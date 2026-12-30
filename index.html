@@ -239,7 +239,7 @@
             interactie: {
                 benodigdVoorwerp: "olielampje",
                 gebruikt: false,
-                tekst: "Je steekt het olielampje aan waardoor een gang in noordelijke richting zichtbaar wordt."
+                tekst: "Je steekt het olielampje aan waardoor een gang in noordelijke richting zichtbaar wordt.",
                 openUitgang: { richting: "noord", naar: "onderaardse_gang" }
             }
         },
@@ -247,7 +247,8 @@
             afbeelding: "afbeeldingen/onderaardse_gang.jpg",
             beschrijving: "Een donkere gang die verder naar het noorden loopt.",
             uitgangen: { zuid: "onder_het_luik", noord: "grafkamer" },
-            voorwerp: null            
+            voorwerp: null
+        }
     };
 
     function printTekst(tekst, klasse = "") {
@@ -397,6 +398,7 @@
                 }
             } else {
                 printTekst(`Je ziet hier geen '${gekozenVoorwerp}' liggen.`, "fout");
+            }
 
         } else if (actie === "gebruik" || actie.startsWith("gebruik ")) {
             // Haal 'gebruik', 'de', 'het' of 'een' weg
