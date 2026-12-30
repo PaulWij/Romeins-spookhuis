@@ -281,7 +281,7 @@
                 benodigdVoorwerp: "oorring met een fonkelende smaragd",
                 gebruikt: false,
                 tekst: "Je legt de oorring met de smaragd op het altaar. ",
-                geslaagd: ""
+                geslaagd: true
             }
         }
     };
@@ -371,7 +371,8 @@
             } else if (huidigeKamer === "cubiculum_primum" && luik === true) {
                 printTekst("Zoals je al ontdekt had, zit er een luik onder een van de bedden.");
             } else if (huidigeKamer === "triclinium_magnum" && kamer.voorwerp) {
-                printTekst('Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een ${kamer.voorwerp}.', "item")
+                printTekst("Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een " + ${kamer.voorwerp} +
+                    ".", "item")
             } else if (kamer.voorwerp) {
                 printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
                 if (huidigeKamer === "vestibulum") {
