@@ -220,15 +220,25 @@
         },
         hortus: {
             afbeelding: "afbeeldingen/hortus.jpg",
-            beschrijving: "Het peristylium loopt hier over in een grote hortus, een tuin met daarin vijgen-, olijven-, appel- en appelsienbomen met hier en daar ook een hoog oprijzende cipres en houten palen waar weelderige wijnranken zich rondslingeren. De druiven zitten barstensvol met hun kostbare sap.",
-            uitgangen: { west: "peristylium", noord: "triclinium_magnum" },
-            voorwerp: null
+            beschrijving: "Het peristylium loopt hier over in een grote hortus, een tuin met daarin vijgen-, olijven-, appel- en appelsienbomen met hier en daar ook een hoog oprijzende cipres en houten palen waar " +
+                "weelderige wijnranken zich rondslingeren. De druiven zitten barstensvol met hun kostbare sap. Plots merk je dat achter al dit groen nog een grote ruimte is. Je vraagt je af hoe het kan dat sommige " +
+                "mensen dit soort huizen hebben, terwijl jij... Ach ja, geen tijd voor dit soort bedenkingen op dit moment: je moet een geest zien te vangen. Je wilt wel eens een kijkje nemen in de ruimte achteraan " +
+                "de tuin, maar je ziet dat ze afgesloten is met een stevige deur.",
+            uitgangen: { west: "peristylium" },
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "bronzen sleutel",
+                gebruikt: false,
+                tekst: "Je steekt de bronzen sleutel in het slot en ... hij past! Je draait de sleutel om en de deur zwaait soepel open.",
+                openUitgang: { richting: "noord", naar: "triclinium_magnum" }
+            }
         },
         triclinium_magnum: {
             afbeelding: "afbeeldingen/tricliniumMagnum.jpg",
-            beschrijving: "Aan de noordzijde van de tuin bevindt zich een tweede triclinium, een stuk groter dan het eerste triclinium, ongetwijfeld bedoeld voor grote feesten. Op de achterwand zie je een prachtig fresco van Narcissus, die verliefd in het water staart, terwijl vanuit de struiken Echo met een hunkerende blik naar hem kijkt.",
+            beschrijving: "Aan de noordzijde van de tuin bevindt zich een tweede triclinium, een stuk groter dan het eerste triclinium, ongetwijfeld bedoeld voor grote feesten. Op de achterwand zie je een prachtig fresco " +
+                "van Narcissus, die verliefd in het water staart, terwijl vanuit de struiken Echo met een hunkerende blik naar hem kijkt.",
             uitgangen: { zuid: "hortus" },
-            voorwerp: null
+            voorwerp: "kaartje van de tuin met daarop een kruis"
         },
         cubiculum_dominorum: {
             afbeelding: "afbeeldingen/cubiculum3.jpg",
@@ -359,6 +369,8 @@
                 luik = true;
             } else if (huidigeKamer === "cubiculum_primum" && luik === true) {
                 printTekst("Zoals je al ontdekt had, zit er een luik onder een van de bedden.");
+            } else if (huidigeKamer === "triclinium_magnum" && kamer.voorwerp) {
+                printTekst("Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een ${kamer.voorwerp}.", "item")
             } else if (kamer.voorwerp) {
                 printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
                 if (huidigeKamer === "vestibulum") {
