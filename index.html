@@ -175,7 +175,7 @@
                     vraag: "Ik heb geen lichaam en ik spreek zonder mond en hoor zonder oren. Wat ben ik?",
                     antwoord: ["echo", "een echo"]
                 },
-                noord: {
+                west: {
                     opgelost: false,
                     vraag: "Deze kamer is een ware kwelling: zoveel eten, zoveel drank! En ik? Zoveel honger, zoveel dorst! Wie ben ik?",
                     antwoord: ["tantalus"]
@@ -223,14 +223,31 @@
             afbeelding: "afbeeldingen/cubiculum3.jpg",
             beschrijving: "Je gaat erg voorzichtig binnen in de slaapkamer van de pater en de mater familias. Dit is immers de kamer waar het spook meestal opduikt. En ook al gebeurt dat meestal pas in de nachtelijke uren, toch ben je niet helemaal gerust. Maar (voorlopig?) laat de geest zich niet zien of horen...",
             uitgangen: { oost: "peristylium" },
-            voorwerp: "bronzen sleutel"
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "hamer",
+                gebruikt: false,
+                tekst: "Zou je dat wel doen? hoor je een stem diep in jezelf. Enfin, jij bent de baas. Je neem de schoenmakershamer uit je zak en slaat de prachtige vaas aan diggelen. Tussen de brokstukken zie je een bronzen sleutel!",
+                onthulVoorwerp: "bronzen sleutel"
+            }
         },
         onder_het_luik: {
             afbeelding: "afbeeldingen/onder_het_luik.jpg",
             beschrijving: "Je staat in een donkere ruimte die naar vocht ruikt. Niet dat je normaal last hebt van claustrofobie, maar je voelt je toch niet erg prettig hier. Als je je armen uitstrekt, voel je overal rondom je aarde, behalve in noordelijke richting. Maar je hebt eerlijk gezegd geen zin om in het donker op verkenning te gaan.",
             uitgangen: { boven: "cubiculum_primum" },
-            voorwerp: null
-        }
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "olielampje",
+                gebruikt: false,
+                tekst: "Je steekt het olielampje aan waardoor een gang in noordelijke richting zichtbaar wordt."
+                openUitgang: { richting: "noord", naar: "onderaardse_gang" }
+            }
+        },
+        onderaardse_gang: {
+            afbeelding: "afbeeldingen/onderaardse_gang.jpg",
+            beschrijving: "Een donkere gang die verder naar het noorden loopt.",
+            uitgangen: { zuid: "onder_het_luik", noord: "grafkamer" },
+            voorwerp: null            
     };
 
     function printTekst(tekst, klasse = "") {
@@ -247,6 +264,7 @@
         printTekst("• kijk (Bekijk de kamer nog eens grondig, misschien vind je iets bruikbaars.)", "systeem");
         printTekst("• neem (Neem een voorwerp dat in de kamer ligt.)", "systeem");
         printTekst("• zak (Bekijk wat je bij je hebt)", "systeem");
+        printTekst("• gebruik (bijv. 'gebruik de roestige sleutel')", "systeem");
         printTekst("• opnieuw (Start het spel opnieuw)", "systeem");
         printTekst("_________________________________________________________________", "systeem");
     }
@@ -379,8 +397,48 @@
                 }
             } else {
                 printTekst(`Je ziet hier geen '${gekozenVoorwerp}' liggen.`, "fout");
-        }
-        
+
+        } else if (actie === "gebruik" || actie.startsWith("gebruik ")) {
+            // Haal 'gebruik', 'de', 'het' of 'een' weg
+            const gekozenVoorwerp = actie
+                .replace(/^gebruik\s+(de|het|een)\s+/, "")
+                .replace(/^gebruik\s*/, "")
+                .trim();
+            
+            if (!gekozenVoorwerp) {
+                printTekst("Wat wil je precies gebruiken?", "systeem");
+                return;
+            }
+            
+            // Zoek of het voorwerp in de inventaris zit
+            const gevondenItem = inventaris.find(item => item.toLowerCase().includes(gekozenVoorwerp));
+            
+            if (!gevondenItem) {
+                printTekst(`Je hebt geen '${gekozenVoorwerp}' in je zak zitten.`, "fout");
+                return;
+            }
+            
+            // Controleer of dit voorwerp in de huidige kamer iets doet
+            if (kamer.interactie && !kamer.interactie.gebruikt && kamer.interactie.benodigdVoorwerp === gevondenItem) {
+                kamer.interactie.gebruikt = true;
+                printTekst(kamer.interactie.tekst, "succes");
+                
+                // 1. Als het een verborgen voorwerp onthult:
+                if (kamer.interactie.onthulVoorwerp) {
+                    kamer.voorwerp = kamer.interactie.onthulVoorwerp;
+                }
+                
+                // 2. Als het een nieuwe uitgang/kamer opent:
+                if (kamer.interactie.openUitgang) {
+                    const { richting, naar } = kamer.interactie.openUitgang;
+                    kamer.uitgangen[richting] = naar;
+                    const uitgangen = Object.keys(kamer.uitgangen).join(", ");
+                    printTekst(`Mogelijke richtingen: ${uitgangen}`, "systeem");
+                }
+            } else {
+                printTekst(`Je kunt hier geen ${gevondenItem} gebruiken.`, "systeem");
+            }
+            
         } else if (actie.startsWith("ga ")) {
             const richting = actie.split(" ").pop();
             if (kamer.uitgangen[richting]) {
