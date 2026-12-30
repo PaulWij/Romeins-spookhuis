@@ -125,7 +125,7 @@
             afbeelding: "afbeeldingen/vestibulum.jpg",
             beschrijving: "Je staat in een vrij ruim vestibulum. Op de vloer zie je een prachtige mozaïek van een hond met de tekst CAVE CANEM, een echt kunstwerk. Je bevindt je in de domus van de familie Lucullus, een van de meest voorname en rijke families in Rome, die jou heeft ingehuurd om een 'familieprobleempje' op te lossen: hun huis... is bezeten door een geest! \nOverdag lijkt de geest te slapen, maar in de stilte van de nacht is het geluid van ijzeren kettingen te horen. Dan verschijnt de geest, een oude man, mager en vuil, met een lange baard en haar dat in klitten over zijn rug valt. Aan zijn handen en voeten draagt hij boeien waar hij wild mee schudt. Gebeden en offers hebben geen enkel effect gehad. Uitgeput door de slapeloze nachten is de familie uiteindelijk naar hun villa op het platteland getrokken. Aan jou om de geest tot rust te brengen.",
             uitgangen: { noord: "atrium", oost: "taberna", west: "thermopolium" },
-            voorwerp: "roestige sleutel"
+            voorwerp: "stilus"
         },
         taberna: {
             afbeelding: "afbeeldingen/taberna.jpg",
@@ -149,6 +149,11 @@
                     opgelost: false,
                     vraag: "Voor wie moet je oppassen?",
                     antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "pas op voor de hond."]
+                },
+                noord: {
+                    opgelost: false,
+                    vraag: "Wil je de boekhouding van de familia bekijken? Toon dan eerst maar eens dat je verstand hebt van rekening: wat is de vierkantswortel van LXXXI?",
+                    antwoord: ["IX"]
                 }
             }
         },
@@ -156,7 +161,13 @@
             afbeelding: "afbeeldingen/cubiculum1.jpg",
             beschrijving: "Je ziet een hele rij bedden staan: je vermoedt dat dit de slaapkamer van de slaven is, de familie zelf slaapt wellicht in de kamers rond het peristylium, zodat ze minder last hebben van het straatlawaai.",
             uitgangen: { west: "atrium" },
-            voorwerp: null
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "stilus",
+                gebruikt: false,
+                tekst: "Je wrikt de schrijfstift tussen de kieren van het luik en slaagt erin het te openen!",
+                openUitgang: { richting: "beneden", naar: "onder_het_luik" }
+            }
         },
         cubiculum_secundum: {
             afbeelding: "afbeeldingen/cubiculum2.jpg",
@@ -343,17 +354,16 @@
         } else if (actie === "kijk") {
             toonKamer();
             if (huidigeKamer === "cubiculum_primum" && luik === false) {
-                printTekst("Weinig opvallends aan deze kamer. Maar dan merk je plots dat er onder een van de bedden een luik verscholen zit.");
+                printTekst("Weinig opvallends aan deze kamer. Maar dan merk je plots dat er onder een van de bedden een luik verscholen zit. Benieuwd wat er onder het luik te zien is, schuif je het bed opzij." +
+                           "Spijtig genoeg is er geen ring aan bevestigd om het op te tillen en de kieren zijn te smal om je vingers tussen te krijgen...");
                 luik = true;
-                // Voeg een nieuwe uitgang toe
-                kamers.cubiculum_primum.uitgangen.beneden = "onder_het_luik";
-                // Toon de kamer opnieuw met de aangepaste richtingen
-                const uitgangen = Object.keys(kamer.uitgangen).join(", ");
-                printTekst(`Mogelijke richtingen: ${uitgangen}`, "systeem");
             } else if (huidigeKamer === "cubiculum_primum" && luik === true) {
                 printTekst("Zoals je al ontdekt had, zit er een luik onder een van de bedden.");
             } else if (kamer.voorwerp) {
-                 printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
+                printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
+                if (huidigeKamer === "vestibulum") {
+                    printTekst("Deze schrijfstift wordt waarschijnlijk door de deurslaaf gebruikt om aantekeningen te maken over de bezoekers, als de meester afwezig is.")
+                }
             } else {
                  printTekst("Je kijkt goed rond, maar ziet verder niets bijzonders.", "systeem");
             }
