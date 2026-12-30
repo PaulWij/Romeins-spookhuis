@@ -148,12 +148,12 @@
                 oost: {
                     opgelost: false,
                     vraag: "Voor wie moet je oppassen?",
-                    antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "pas op voor de hond."]
+                    antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "Pas op voor de hond."]
                 },
                 noord: {
                     opgelost: false,
-                    vraag: "Wil je de boekhouding van de familia bekijken? Toon dan eerst maar eens dat je verstand hebt van rekening: wat is de vierkantswortel van LXXXI?",
-                    antwoord: ["IX"]
+                    vraag: "Wil je de boekhouding van de familia bekijken? Toon dan eerst maar eens dat je verstand hebt van rekenen: wat is de vierkantswortel van LXXXI?",
+                    antwoord: ["ix"]
                 }
             }
         },
@@ -354,7 +354,7 @@
         } else if (actie === "kijk") {
             toonKamer();
             if (huidigeKamer === "cubiculum_primum" && luik === false) {
-                printTekst("Weinig opvallends aan deze kamer. Maar dan merk je plots dat er onder een van de bedden een luik verscholen zit. Benieuwd wat er onder het luik te zien is, schuif je het bed opzij." +
+                printTekst("Weinig opvallends aan deze kamer. Maar dan merk je plots dat er onder een van de bedden een luik verscholen zit. Benieuwd wat er onder het luik te zien is, schuif je het bed opzij. " +
                            "Spijtig genoeg is er geen ring aan bevestigd om het op te tillen en de kieren zijn te smal om je vingers tussen te krijgen...");
                 luik = true;
             } else if (huidigeKamer === "cubiculum_primum" && luik === true) {
@@ -436,7 +436,7 @@
             const gevondenItem = inventaris.find(item => item.toLowerCase().includes(gekozenVoorwerp));
             
             if (!gevondenItem) {
-                printTekst(`Je hebt geen '${gekozenVoorwerp}' in je zak zitten.`, "fout");
+                printTekst(`Je hebt geen ${gekozenVoorwerp} in je zak zitten.`, "fout");
                 return;
             }
             
