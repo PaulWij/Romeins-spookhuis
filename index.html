@@ -359,11 +359,14 @@
             }
             
         } else if (actie === "zak") {
-            printTekst(inventaris, inventaris.length);
-            if (inventaris.length > 0) {
-                printTekst(`In je zak zit de ${inventaris.join(", ")}.`, "item");
-            } else {
+            if (inventaris.length === 0) {
                 printTekst("Je zak is helemaal leeg.");
+            } else if (inventaris.length === 1) {
+                printTekst(`In je zak zit de ${inventaris[0]}.`, "item");
+            } else {
+                const alleBehalveLaatste = inventaris.slice(0, -1).join(", ");
+                const laatste = inventaris[inventaris.length - 1];
+                printTekst(`In je zak zitten de ${alleBehalveLaatste} en ${laatste}.`, "item");
             }
             
         } else if (actie === "neem" || actie.startsWith("neem ")) {
