@@ -226,19 +226,28 @@
                 "de tuin, maar je ziet dat ze afgesloten is met een stevige deur.",
             uitgangen: { west: "peristylium" },
             voorwerp: null,
-            interactie: {
-                benodigdVoorwerp: "bronzen sleutel",
-                gebruikt: false,
-                tekst: "Je steekt de bronzen sleutel in het slot en ... hij past! Je draait de sleutel om en de deur zwaait soepel open.",
-                openUitgang: { richting: "noord", naar: "triclinium_magnum" }
-            }
+            interacties: [
+                {
+                    benodigdVoorwerp: "bronzen sleutel",
+                    gebruikt: false,
+                    tekst: "Je steekt de bronzen sleutel in het slot en ... hij past! Je draait de sleutel om en de deur zwaait soepel open.",
+                    openUitgang: { richting: "noord", naar: "triclinium_magnum" }
+                },
+                {
+                    benodigdVoorwerp: "kaart van de tuin met daarop een kruis",
+                    gebruikt: false,
+                    tekst: "Je zoekt naar de plek waar op de kaart het kruis staat. Op die plek ligt een grote steen. Met de nodige moeite rol je de steen opzij en onder de steen vind je een loden tablet met daarop " +
+                        "een spreuk om de doden op te roepen. Je vraagt je af wat er in dit huis allemaal aan de gang is..."
+                    onthulVoorwerp: "loden tablet"
+                }
+            ]
         },
         triclinium_magnum: {
             afbeelding: "afbeeldingen/tricliniumMagnum.jpg",
             beschrijving: "Aan de noordzijde van de tuin bevindt zich een tweede triclinium, een stuk groter dan het eerste triclinium, ongetwijfeld bedoeld voor grote feesten. Op de achterwand zie je een prachtig fresco " +
                 "van Narcissus, die verliefd in het water staart, terwijl vanuit de struiken Echo met een hunkerende blik naar hem kijkt.",
             uitgangen: { zuid: "hortus" },
-            voorwerp: "kaartje van de tuin met daarop een kruis"
+            voorwerp: "kaart van de tuin met daarop een kruis"
         },
         cubiculum_dominorum: {
             afbeelding: "afbeeldingen/cubiculum3.jpg",
@@ -454,33 +463,39 @@
                 return;
             }
             
-            // Controleer of dit voorwerp in de huidige kamer iets doet
-            if (kamer.interactie && !kamer.interactie.gebruikt && kamer.interactie.benodigdVoorwerp === gevondenItem) {
-                kamer.interactie.gebruikt = true;
-                printTekst(kamer.interactie.tekst, "succes");
+            // Verzamel alle interacties van deze kamer (zowel oude 'interactie' als nieuwe lijst 'interacties')
+            const lijstInteracties = kamer.interacties || (kamer.interactie ? [kamer.interactie] : []);
+            
+            // Zoek de interactie die nog niet gebruikt is en bij dit voorwerp hoort
+            const actieveInteractie = lijstInteracties.find(
+                i => !i.gebruikt && i.benodigdVoorwerp === gevondenItem
+            );
+            
+            if (actieveInteractie) {
+                actieveInteractie.gebruikt = true;
+                printTekst(actieveInteractie.tekst, "succes");
                 
                 // 1. Als het een verborgen voorwerp onthult:
-                if (kamer.interactie.onthulVoorwerp) {
-                    kamer.voorwerp = kamer.interactie.onthulVoorwerp;
+                if (actieveInteractie.onthulVoorwerp) {
+                    kamer.voorwerp = actieveInteractie.onthulVoorwerp;
                 }
                 
                 // 2. Als het een nieuwe uitgang/kamer opent:
-                if (kamer.interactie.openUitgang) {
-                    const { richting, naar } = kamer.interactie.openUitgang;
+                if (actieveInteractie.openUitgang) {
+                    const { richting, naar } = actieveInteractie.openUitgang;
                     kamer.uitgangen[richting] = naar;
                     const uitgangen = Object.keys(kamer.uitgangen).join(", ");
                     printTekst(`Mogelijke richtingen: ${uitgangen}`, "systeem");
                 }
-
-                // 3. Als je in de grafkamer bent en je dus het spel gewonnen hebt:
-                if (kamer.interactie.geslaagd) {
+                
+                // 3. Als je het spel gewonnen hebt:
+                if (actieveInteractie.geslaagd) {
                     printTekst("\nJe legt de oorring met de smaragd op het altaar. Even plots als de geest verschenen is, verdwijnt hij nu. Hij lijkt als rook vermengd met ijle lucht op te lossen. Ook de oorring is " +
                                "verdwenen. Je vermoedt dat het om een slaaf ging die hier ooit zonder de juiste rituelen begraven is en dat de oorring van hem was, maar na zijn dood van hem gestolen werd.", "succes");
                     gewonnen = true;
                     inputEl.placeholder = "Typ 'opnieuw' om nog eens te spelen...";
                     return;
                 }
-                
             } else {
                 printTekst(`Je kunt hier geen ${gevondenItem} gebruiken.`, "systeem");
             }
