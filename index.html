@@ -186,7 +186,7 @@
             afbeelding: "afbeeldingen/culina.jpg",
             beschrijving: "Je komt in een goed uitgeruste keuken, waar jij enkel maar van kan dromen. Hier worden de uitgebreide banketten bereid voor de familie en hun gasten.",
             uitgangen: { oost: "atrium" },
-            voorwerp: "olielampje"
+            voorwerp: "olielamp"
         },
         triclinium: {
             afbeelding: "afbeeldingen/triclinium.jpg",
@@ -225,7 +225,7 @@
             uitgangen: { oost: "peristylium" },
             voorwerp: null,
             interactie: {
-                benodigdVoorwerp: "hamer",
+                benodigdVoorwerp: "schoenmakershamer",
                 gebruikt: false,
                 tekst: "Zou je dat wel doen? hoor je een stem diep in jezelf. Enfin, jij bent de baas. Je neem de schoenmakershamer uit je zak en slaat de prachtige vaas aan diggelen. Tussen de brokstukken zie je een bronzen sleutel!",
                 onthulVoorwerp: "bronzen sleutel"
@@ -237,9 +237,9 @@
             uitgangen: { boven: "cubiculum_primum" },
             voorwerp: null,
             interactie: {
-                benodigdVoorwerp: "olielampje",
+                benodigdVoorwerp: "olielamp",
                 gebruikt: false,
-                tekst: "Je steekt het olielampje aan waardoor een gang in noordelijke richting zichtbaar wordt.",
+                tekst: "Je steekt de olielamp aan waardoor een gang in noordelijke richting zichtbaar wordt.",
                 openUitgang: { richting: "noord", naar: "onderaardse_gang" }
             }
         },
@@ -247,6 +247,12 @@
             afbeelding: "afbeeldingen/onderaardse_gang.jpg",
             beschrijving: "Een donkere gang die verder naar het noorden loopt.",
             uitgangen: { zuid: "onder_het_luik", noord: "grafkamer" },
+            voorwerp: null
+        },
+        grafkamer: {
+            afbeelding: "afbeeldingen/grafkamer.jpg",
+            beschrijving: "Je komt in een kamer waar verschillende skeletten liggen. In het midden een altaartje.",
+            uitgangen: { zuid: "onderaardse_gang" },
             voorwerp: null
         }
     };
@@ -353,8 +359,9 @@
             }
             
         } else if (actie === "zak") {
+            printTekst(inventaris, inventaris.length);
             if (inventaris.length > 0) {
-                printTekst(`In je zak zit de ${inventaris.join(", ")}`, "item");
+                printTekst(`In je zak zit de ${inventaris.join(", ")}.`, "item");
             } else {
                 printTekst("Je zak is helemaal leeg.");
             }
