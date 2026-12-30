@@ -148,9 +148,13 @@
             uitgangen: { noord: "tablinum", oost: "cubiculum_primum", zuid: "vestibulum", west: "culina" },
             voorwerp: "beeldje van de Lar familiaris",
             raadselOpgelost: false,
-            geblokkeerdeRichting: "oost",
-            raadselVraag: "Voor wie moet je oppassen?",
-            raadselAntwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "Pas op voor de hond."]
+            geblokkeerdeUitgangen: {
+                oost: {
+                    opgelost: false,
+                    vraag: "Voor wie moet je oppassen?",
+                    antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "pas op voor de hond."]
+                }
+            }
         },
         cubiculum_primum: {
             afbeelding: "afbeeldingen/cubiculum1.jpg",
@@ -205,9 +209,13 @@
             uitgangen: { zuid: "tablinum", oost: "hortus", west: "cubiculum_dominorum" },
             voorwerp: null,
             raadselOpgelost: false,
-            geblokkeerdeRichting: "west",
-            raadselVraag: "Hoe meer je uit me weghaalt, hoe groter ik word. Wat ben ik?",
-            raadselAntwoord: ["put", "een put", "gat", "een gat", "holte", "een holte"]
+            geblokkeerdeUitgangen: {
+                west: {
+                    opgelost: false,
+                    vraag: "Hoe meer je uit me weghaalt, hoe groter ik word. Wat ben ik?",
+                    antwoord: ["put", "een put", "gat", "een gat", "holte", "een holte"]
+                }
+            }
         },
         hortus: {
             afbeelding: "afbeeldingen/hortus.jpg",
@@ -403,7 +411,6 @@
             } else {
                 printTekst("Die kant kun je niet op.", "fout");
             }
-        }
             
         } else {
             printTekst("Ik begrijp dat commando niet. Typ 'hulp' voor de mogelijkheden.", "fout");
