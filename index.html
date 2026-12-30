@@ -148,7 +148,7 @@
                 oost: {
                     opgelost: false,
                     vraag: "Voor wie moet je oppassen?",
-                    antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "Pas op voor de hond."]
+                    antwoord: ["de hond", "voor de hond", "een hond", "voor een hond", "pas op voor de hond", "pas op voor de hond."]
                 },
                 noord: {
                     opgelost: false,
@@ -272,9 +272,17 @@
         },
         grafkamer: {
             afbeelding: "afbeeldingen/grafkamer.jpg",
-            beschrijving: "Je komt in een kamer waar verschillende skeletten liggen. In het midden een altaartje.",
+            beschrijving: "Je komt in een kamer waar verschillende skeletten liggen. In het midden een altaartje. Plots verschijnt de geest! Je herkent duidelijk de oude man met zijn lange baard, terwijl hij wild " +
+                "met zijn kettingen zwaait. Je eerste gedachte is om je zo snel mogelijk uit de voeten te maken. Maar dan probeer je je te beheersen: het is hier en nu dat je de geest zover moet krijgen om het huis " +
+                "en de familie met rust te laten. Maar hoe?",
             uitgangen: { zuid: "onderaardse_gang" },
-            voorwerp: null
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "oorring met een fonkelende smaragd",
+                gebruikt: false,
+                tekst: "Je legt de oorring met de smaragd op het altaar. ",
+                geslaagd: ""
+            }
         }
     };
 
@@ -308,13 +316,6 @@
     }
         printTekst(`\n--- Locatie: ${huidigeKamer.toUpperCase()} ---`, "locatie");
         printTekst(kamer.beschrijving);
-
-        if (huidigeKamer === "hortus") {
-            printTekst("\nGEFELICITEERD! Je hebt alle raadsels opgelost en het doolhof overleefd!", "succes");
-            gewonnen = true;
-            inputEl.placeholder = "Typ 'opnieuw' om nog eens te spelen...";
-            return;
-        }
 
         const uitgangen = Object.keys(kamer.uitgangen).join(", ");
         printTekst(`Mogelijke richtingen: ${uitgangen}`, "systeem");
@@ -370,7 +371,7 @@
             } else if (huidigeKamer === "cubiculum_primum" && luik === true) {
                 printTekst("Zoals je al ontdekt had, zit er een luik onder een van de bedden.");
             } else if (huidigeKamer === "triclinium_magnum" && kamer.voorwerp) {
-                printTekst("Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een ${kamer.voorwerp}.", "item")
+                printTekst('Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een ${kamer.voorwerp}.', "item")
             } else if (kamer.voorwerp) {
                 printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
                 if (huidigeKamer === "vestibulum") {
@@ -469,6 +470,16 @@
                     const uitgangen = Object.keys(kamer.uitgangen).join(", ");
                     printTekst(`Mogelijke richtingen: ${uitgangen}`, "systeem");
                 }
+
+                // 3. Als je in de grafkamer bent en je dus het spel gewonnen hebt:
+                if (kamer.interactie.geslaagd) {
+                    printTekst("\nJe legt de oorring met de smaragd op het altaar. Even plots als de geest verschenen is, verdwijnt hij nu. Hij lijkt als rook vermengd met ijle lucht op te lossen. Ook de oorring is " +
+                               "verdwenen. Je vermoedt dat het om een slaaf ging die hier ooit zonder de juiste rituelen begraven is en dat de oorring van hem was, maar na zijn dood van hem gestolen werd.", "succes");
+                    gewonnen = true;
+                    inputEl.placeholder = "Typ 'opnieuw' om nog eens te spelen...";
+                    return;
+                }
+                
             } else {
                 printTekst(`Je kunt hier geen ${gevondenItem} gebruiken.`, "systeem");
             }
