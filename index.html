@@ -141,7 +141,8 @@
         },
         atrium: {
             afbeelding: "afbeeldingen/atrium.jpg",
-            beschrijving: "Je betreedt het atrium, het hart van de Romeinse domus. Op de muren zie je fresco's die bekende en minder bekende mythes uitbeelden. Op de westelijke muur herken je o.a. Theseus en de Minotaurus, terwijl de oostelijke muur een vervaarlijke Cerberus en scènes uit de onderwereld toont. Tegen diezelfde muur staat een kast uit cipreshout waarin de wassen maksers van de overleden familieleden staan.",
+            beschrijving: "Je betreedt het atrium, het hart van de Romeinse domus. Op de muren zie je fresco's die bekende en minder bekende mythes uitbeelden. Op de westelijke muur herken je o.a. Theseus en de Minotaurus, "
+                + "terwijl de oostelijke muur een vervaarlijke Cerberus en scènes uit de onderwereld toont. Tegen diezelfde muur staat een kast uit cipreshout waarin de wassen maksers van de overleden familieleden staan.",
             uitgangen: { noord: "tablinum", oost: "cubiculum_primum", zuid: "vestibulum", west: "culina" },
             voorwerp: "beeldje van de Lar familiaris",
             geblokkeerdeUitgangen: {
@@ -275,9 +276,16 @@
         },
         onderaardse_gang: {
             afbeelding: "afbeeldingen/onderaardse_gang.jpg",
-            beschrijving: "Een donkere gang die verder naar het noorden loopt.",
-            uitgangen: { zuid: "onder_het_luik", noord: "grafkamer" },
-            voorwerp: null
+            beschrijving: "Een donkere gang die nog even verder naar het noorden loopt, maar dan abrupt eindigt bij een muur. Op de muur zie je een fresco dat erg beschadigd is door het vocht. Je herkent nog net Sisyphus, " +
+                "die zijn steen omhoogduwt. Je houdt je olielampje iets dichterbij en merkt dat er op de plaats van Sisyphus' steen een gleuf is waarin een voorwerp geplaatst kan worden.",
+            uitgangen: { zuid: "onder_het_luik" },
+            voorwerp: null,
+            interactie: {
+                benodigdVoorwerp: "loden tablet",
+                gebruikt: false,
+                tekst: "Je steekt de loden tablet in de gleuf waardoor een deur in de muur zichtbaar wordt.",
+                openUitgang: { richting: "noord", naar: "grafkamer" }
+            }
         },
         grafkamer: {
             afbeelding: "afbeeldingen/grafkamer.jpg",
