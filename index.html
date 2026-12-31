@@ -261,7 +261,6 @@
                 gebruikt: false,
                 tekst: "Zou je dat wel doen? hoor je een stem diep in jezelf. Enfin, jij bent de baas. Je neem de schoenmakershamer uit je zak en slaat de prachtige vaas aan diggelen." +
                     "Tussen de brokstukken zie je een bronzen sleutel!",
-                vaasKapot = true,
                 onthulVoorwerp: "bronzen sleutel"
             }
         },
@@ -393,7 +392,7 @@
             } else if (huidigeKamer === "triclinium_magnum" && kamer.voorwerp) {
                 printTekst("Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een " + kamer.voorwerp +
                     ".", "item")
-            } else if (huidigeKamer === "cubiculum_dominorum" && vaasKapot === true {
+            } else if (huidigeKamer === "cubiculum_dominorum" && vaasKapot === true) {
                 printTekst("Op de vloer zie je de scherven van de vaas die jij per se wou kapotslaan.")
             } else if (kamer.voorwerp) {
                 printTekst(`Na goed rondkijken ontdek je een ${kamer.voorwerp}.`, "item");
@@ -445,7 +444,7 @@
                     printTekst("Je steekt je hand uit naar het beeldje van de huisgod, maar plots besef je dat je niet aangeklaagd wilt worden voor heiligschennis en dus laat je het beeldje braaf op het altaar staan.")
                 } else if (item === "grote vaas") {
                     printTekst("Een prachtige vaas, misschien een beetje groot voor in jouw insula. Bovendien zou de familie Lucullus dit pronkstuk zeker missen! En als je nog niet overtuigd bent om de vaas te laten staan: " +
-                               "deze vaas is veel te groot en te zwaar om in je zak te stoppen!"
+                               "deze vaas is veel te groot en te zwaar om in je zak te stoppen!");
                 } else {
                     inventaris.push(item);
                     kamer.voorwerp = null;
@@ -490,6 +489,9 @@
             if (actieveInteractie) {
                 actieveInteractie.gebruikt = true;
                 printTekst(actieveInteractie.tekst, "succes");
+                if (actieveInteractie.benodigdVoorwerp === "schoenmakershamer") {
+                    vaasKapot = true;
+                }
                 
                 // 1. Als het een verborgen voorwerp onthult:
                 if (actieveInteractie.onthulVoorwerp) {
