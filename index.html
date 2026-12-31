@@ -395,7 +395,7 @@
                 printTekst("Nu je wat beter kijkt, zie je dat het linkeroog van Echo schittert. Je drukt er met je vinger op en plots schuift er een verborgen luik open. Achter het luik vind je een " + kamer.voorwerp +
                     ".", "item")
             } else if (huidigeKamer === "cubiculum_dominorum" && vaasKapot === true) {
-                if (sleutelGevonden = false) {
+                if (sleutelGenomen = true) {
                     printTekst("Op de vloer zie je de scherven van de vaas die jij per se wou kapotslaan.");
                 } else {
                     printTekst("Op de vloer zie je de scherven van de vaas die jij per se wou kapotslaan, en tussen de scherven ligt de bronzen sleutel.");
@@ -456,7 +456,7 @@
                     kamer.voorwerp = null;
                     printTekst(`Je hebt de ${item} in je zak gestopt.`, "item");
                     if  (item === "bronzen sleutel") {
-                        sleutelGevonden = true;
+                        sleutelGenomen = true;
                     }
 
                     if (item === "papyrusrol") {
