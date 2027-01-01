@@ -546,6 +546,25 @@
                 printTekst("Die kant kun je niet op.", "fout");
             }
             
+        } else if(actie === "noord" || actie === "zuid" || actie === "oost" || actie === "west" || actie === "boven" || actie === "naar boven" || actie === "beneden"|| actie === "naar beneden") {
+            // Haal 'naar' weg
+            const richting = actie
+                .replace(/^naar\s+/, "")
+                .trim();
+            if (kamer.uitgangen[richting]) {
+                const blokkade = kamer.geblokkeerdeUitgangen?.[richting];
+                if (blokkade && !blokkade.opgelost) {
+                    printTekst("De deur zit op slot! Een stem uit de muur vraagt:", "raadsel");
+                    printTekst(`'${blokkade.vraag}'`, "raadsel");
+                    printTekst("Typ je antwoord hieronder en druk op Enter:", "systeem");
+                    wachtOpRaadsel = richting;
+                } else {
+                    huidigeKamer = kamer.uitgangen[richting];
+                    toonKamer();
+                }
+            } else {
+                printTekst("Die kant kun je niet op.", "fout");
+            }
         } else {
             printTekst("Ik begrijp dat commando niet. Typ 'hulp' voor de mogelijkheden.", "fout");
         }
