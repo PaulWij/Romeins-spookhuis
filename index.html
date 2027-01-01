@@ -433,7 +433,7 @@
                 .trim();
 
             // Als de speler alleen 'neem' typte zonder naam
-            if (!gekozenVoorwerp) {
+            if (!gekozenVoorwerp || gekozenVoorwerp.length < 4) {
                 printTekst("Wat wil je precies oprapen?", "systeem");
                 return;
             }
@@ -474,7 +474,7 @@
                 .replace(/^gebruik\s*/, "")
                 .trim();
             
-            if (!gekozenVoorwerp) {
+            if (!gekozenVoorwerp || gekozenVoorwerp.lenght < 4) {
                 printTekst("Wat wil je precies gebruiken?", "systeem");
                 return;
             }
